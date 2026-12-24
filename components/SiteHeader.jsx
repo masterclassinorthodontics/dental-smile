@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -11,45 +11,74 @@ const NAV_ITEMS = [
   {
     label: "About Us",
     children: [
-      { label: "Our Clinic", href: "/about/clinic" },
-      { label: "Doctor Profile", href: "/about/doctors" },
-      { label: "Technology", href: "/about/technology" },
+      { label: "Our Team", href: "/our-team" },
+      { label: "Dr Angshuman Bhattacharya", href: "/dr-angshuman-bhattacharya" },
+      { label: "Our Certificates", href: "/our-certificates" },
+      { label: "Our Video", href: "/our-videos" },
+      { label: "Gallery", href: "/gallery" },
+      { label: "doctors-in-media", href: "/doctors-in-media" },
+      { label: "Sterilization Protocol", href: "/sterilization-protocol" },
     ],
   },
   {
     label: "Orthodontics",
     children: [
-      { label: "Invisalign Aligners", href: "/orthodontics/invisalign" },
-      { label: "Braces", href: "/orthodontics/braces" },
+      { label: "Invisible Braces Kolkata", href: "/invisible-braces-kolkata" },
+      { label: "Invisalign Kolkata", href: "/invisalign-kolkata" },
+      { label: "Clear ALigner Kolkata", href: "/clear-aligner-kolkata" },
+      { label: "Dental Braces in Kolkata", href: "/best-dental-braces-in-kolkata" },
+      { label: "Orthognathic surgery", href: "/orthognathic-surgery-in-kolkata" },
+      { label: "iTero Digital Dental Scan (In-House)", href: "/itero-digital-dental-scans-in-kolkata" },
+      { label: "orthodontist-in-kolkata", href: "/orthodontist-in-kolkata" },
     ],
   },
   {
     label: "Implants",
     children: [
-      { label: "Single Tooth Implants", href: "/implants/single" },
-      { label: "Full Mouth Rehabilitation", href: "/implants/full-mouth" },
+      { label: "Dental Implants Kolkata", href: "/best-dental-implants-clinic-in-kolkata" },
+      { label: "All on Four Implant", href: "/all-on-4-dental-implants-in-kolkata" },
+      { label: "All on Six Implant", href: "/all-on-6-dental-implants-in-kolkata" },
+      { label: "Single Dental Implant", href: "/single-dental-implant-in-kolkata" },
+      { label: "Digital Dentistry and CBCT", href: "/digital-dentistry-in-kolkata" },
+      { label: "Full Mouth Implant", href: "/full-mouth-dental-implants-in-kolkata" },
     ],
   },
   {
     label: "Other Dental Services",
     children: [
-      { label: "Root Canal Treatment", href: "/services/rct" },
-      { label: "Cosmetic Dentistry", href: "/services/cosmetic" },
-      { label: "Pediatric Dentistry", href: "/services/pediatric" },
+      { label: "Root Canal Treatment", href: "/best-root-canal-treatment-in-kolkata" },
+      { label: "Faciomaxillary Treatment", href: "/faciomaxillary-treatment-in-kolkata" },
+      { label: "Paediatric Dental Care", href: "/pediatric-dentist-in-kolkata" },
+      { label: "Cosmetic smile Design", href: "/smile-designing-treatment-in-kolkata" },
+      { label: "Teeth Stain Removal Treatment", href: "/teeth-stain-removal-treatment-in-kolkata" },
+      { label: "Toothache Treatment", href: "/toothache-treatment-in-kolkata" },
+      { label: "Cavity & Tooth Decay Treatment", href: "/cavity-and-tooth-decay-treatment-in-kolkata" },
+      { label: "Onlay / Inlay Restoration", href: "/dental-inlays-and-onlays-in-kolkata" },
+      { label: "Metal Free Crown", href: "/metal-free-dental-crowns-in-kolkata" },
+      { label: "N2o Conscious Sedation (In-House)", href: "/nitrous-oxide-sedation-dentistry-in-kolkata" },
+      { label: "Oral Medicine & Oral Cancer Screening", href: "/oral-medicine-specialist/" },
+      { label: "Dentures", href: "/dentures-in-kolkata" },
+      { label: "Periodontal Treatment & Gum Surgery", href: "/periodontal-treatment-gum-surgery-in-kolkata" },
+      { label: "Prosthodontics", href: "/best-prosthodontist-specialist-in-kolkata" },
+      { label: "Tooth Bleaching", href: "/tooth-bleaching-in-kolkata" },
+      { label: "Child Dentistry", href: "/pediatric-dentist-kolkata" },
     ],
   },
   {
     label: "International Patient",
     children: [
-      { label: "Travel & Stay", href: "/international/travel" },
-      { label: "Virtual Consultation", href: "/international/consultation" },
+      { label: "Dental Tourism", href: "/dental-and-medical-tourism" },
+      { label: "Travel Desk Assistance", href: "/international-patient-travel-desk" },
     ],
   },
   {
     label: "Workshops",
     children: [
-      { label: "Upcoming Workshops", href: "/workshops/upcoming" },
-      { label: "Past Events", href: "/workshops/past" },
+      { label: "Implantology Courses in Kolkata", href: "/implantology-courses-in-kolkata" },
+      { label: "Medical Emergency Management Courses", href: "/medical-emergency-management-courses" },
+      { label: "Orthodontic Finishing Program", href: "/orthodontic-finishing-program" },
+      { label: "Patient Communication Mastery", href: "/dental-patient-communication-mastery-course" },
+      { label: "Endodontic training courses in Kolkata", href: "/endodontic-training-courses-in-kolkata" },
     ],
   },
   { label: "Blog", href: "/blog" },
@@ -117,32 +146,84 @@ const SOCIAL_LINKS = [
   },
 ];
 
+const DRAWER_DURATION_MS = 300;
+
 export default function SiteHeader() {
   const pathname = usePathname();
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileMounted, setMobileMounted] = useState(false);
+  const [mobileVisible, setMobileVisible] = useState(false);
   const [openMobileGroup, setOpenMobileGroup] = useState(null);
+  const closeTimerRef = useRef(null);
+  const rafRef = useRef(null);
 
   const isActive = (href) => (href ? pathname === href : false);
+
+  const openMobileMenu = () => {
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+    setMobileMounted(true);
+    rafRef.current = requestAnimationFrame(() => {
+      rafRef.current = requestAnimationFrame(() => {
+        setMobileVisible(true);
+      });
+    });
+  };
+
+  const closeMobileMenu = () => {
+    if (rafRef.current) {
+      cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
+    }
+    setMobileVisible(false);
+    closeTimerRef.current = setTimeout(() => {
+      setMobileMounted(false);
+    }, DRAWER_DURATION_MS);
+  };
+
+  useEffect(() => {
+    if (!mobileMounted) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") closeMobileMenu();
+    };
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [mobileMounted]);
+
+  useEffect(() => {
+    return () => {
+      if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    };
+  }, []);
 
   return (
     <header className="w-full bg-white text-[#222] shadow-xs">
       {/* Top Bar */}
       <div className="border-b border-gray-200">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-2.5 sm:px-6">
-          {/* Left: Provider Image + Social Icons */}
-          <div className="flex flex-wrap items-center gap-4 sm:gap-6">
+        <div className="mx-auto flex max-w-7xl flex-nowrap items-center justify-between gap-2 px-3 py-2 sm:px-6 sm:py-2.5">
+          {/* Left: Provider Image + Social Icons (social hidden on mobile) */}
+          <div className="flex shrink-0 items-center gap-4 sm:gap-6">
             <Link href="/" className="shrink-0">
               <Image
                 src="/images/platinum-provider.png"
                 alt="Platinum Invisalign Provider"
                 width={170}
                 height={52}
-                className="h-11 w-auto object-contain"
+                className="h-8 w-auto object-contain sm:h-11"
                 priority
               />
             </Link>
 
-            <div className="flex items-center gap-1.5">
+            <div className="hidden items-center gap-1.5 sm:flex">
               {SOCIAL_LINKS.map(({ name, href, bg }) => (
                 <a
                   key={name}
@@ -159,32 +240,34 @@ export default function SiteHeader() {
           </div>
 
           {/* Right: Blog + Phone */}
-          <div className="flex items-center gap-5 text-sm font-medium text-gray-800">
+          <div className="flex shrink-0 items-center gap-2.5 text-[11px] font-medium text-gray-800 sm:gap-5 sm:text-sm">
             <Link
               href="/blog"
-              className="flex items-center gap-2 transition-colors hover:text-[#0099DB]"
+              className="flex items-center gap-1.5 whitespace-nowrap transition-colors hover:text-[#0099DB] sm:gap-2"
             >
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#0099DB] text-white">
-                <User className="h-3.5 w-3.5" />
+              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#0099DB] text-white sm:h-7 sm:w-7">
+                <User className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
               </span>
               <span>Blog</span>
             </Link>
 
             <a
               href="tel:+918981222220"
-              className="flex items-center gap-2 transition-colors hover:text-[#0099DB]"
+              className="flex items-center gap-1.5 whitespace-nowrap transition-colors hover:text-[#0099DB] sm:gap-2"
             >
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#0099DB] text-white">
-                <Phone className="h-3.5 w-3.5" />
+              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#0099DB] text-white sm:h-7 sm:w-7">
+                <Phone className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
               </span>
-              <span className="tracking-wide">+91 89812 22220</span>
+              <span className="tracking-tight sm:tracking-wide">
+                +91 89812 22220
+              </span>
             </a>
           </div>
         </div>
       </div>
 
       {/* Bottom Nav Bar */}
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-2.5 sm:px-6 sm:py-3">
         {/* Left: Main Brand Logo */}
         <Link href="/" className="shrink-0">
           <Image
@@ -192,7 +275,7 @@ export default function SiteHeader() {
             alt="Mission Smile"
             width={165}
             height={64}
-            className="h-14 w-auto object-contain"
+            className="h-11 w-auto object-contain sm:h-14"
             priority
           />
         </Link>
@@ -210,7 +293,7 @@ export default function SiteHeader() {
                 <Link
                   key={item.label}
                   href={item.href || "/"}
-                  className={`text-[14px] font-normal transition-colors ${
+                  className={`text-[12px] font-normal transition-colors ${
                     active
                       ? "text-[#0099DB]"
                       : "text-gray-700 hover:text-[#0099DB]"
@@ -225,27 +308,48 @@ export default function SiteHeader() {
               <div key={item.label} className="group relative">
                 <button
                   type="button"
-                  className="flex items-center gap-1 py-2 text-[14px] font-normal text-gray-700 transition-colors group-hover:text-[#0099DB]"
+                  className="flex items-center gap-1 py-2 text-[12px] font-normal text-gray-700 transition-colors group-hover:text-[#0099DB]"
                 >
                   <span>{item.label}</span>
                   <DropdownCaret className="h-2 w-2 transition-transform duration-150 group-hover:rotate-180" />
                 </button>
 
-                {/* Dropdown Menu */}
-                <div className="invisible absolute left-0 top-full z-50 min-w-56 translate-y-1 rounded-md border border-gray-100 bg-white py-2 opacity-0 shadow-lg transition-all duration-150 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
-                  {item.children.map((sub) => (
-                    <Link
-                      key={sub.href}
-                      href={sub.href}
-                      className={`block px-4 py-2 text-sm transition-colors ${
-                        pathname === sub.href
-                          ? "bg-sky-50 text-[#0099DB]"
-                          : "text-gray-700 hover:bg-gray-50 hover:text-[#0099DB]"
-                      }`}
-                    >
-                      {sub.label}
-                    </Link>
-                  ))}
+                {/* Dropdown Menu: inset thin border sits behind hover fill so #0069BD masks the hovered segment */}
+                <div className="invisible absolute left-0 top-full z-50 min-w-56 translate-y-1 bg-[#0BA0DC] opacity-0 shadow-lg transition-all duration-150 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+                  <div className="relative py-2">
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute left-1.5 right-1.5 top-1.5 z-0 h-px bg-white/85"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute bottom-1.5 left-1.5 right-1.5 z-0 h-px bg-white/85"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute bottom-1.5 left-1.5 top-1.5 z-0 w-px bg-white/85"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute bottom-1.5 right-1.5 top-1.5 z-0 w-px bg-white/85"
+                    />
+
+                    <div className="relative z-10 flex flex-col">
+                      {item.children.map((sub) => (
+                        <Link
+                          key={sub.href}
+                          href={sub.href}
+                          className={`block px-5 py-2.5 text-[11px] leading-snug transition-colors ${
+                            pathname === sub.href
+                              ? "bg-[#0069BD] font-medium text-white"
+                              : "text-white hover:bg-[#0069BD]"
+                          }`}
+                        >
+                          {sub.label}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
                 </div>
               </div>
             );
@@ -255,76 +359,143 @@ export default function SiteHeader() {
         {/* Mobile Menu Toggle */}
         <button
           type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          aria-label="Toggle Menu"
-          aria-expanded={mobileOpen}
-          className="inline-flex items-center justify-center rounded-md border border-gray-200 p-2 text-gray-700 hover:bg-gray-50 lg:hidden"
+          onClick={openMobileMenu}
+          aria-label="Open Menu"
+          aria-expanded={mobileVisible}
+          className="inline-flex items-center justify-center p-2 text-[#0099DB] transition-opacity hover:opacity-80 lg:hidden"
         >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          <Menu className="h-7 w-7 stroke-[2.5]" />
         </button>
       </div>
 
-      {/* Mobile Drawer */}
-      {mobileOpen && (
-        <div className="border-t border-gray-200 bg-white px-4 py-4 lg:hidden">
-          <ul className="space-y-1">
-            {NAV_ITEMS.map((item) => {
-              if (!item.children) {
-                return (
-                  <li key={item.label}>
-                    <Link
-                      href={item.href || "/"}
-                      onClick={() => setMobileOpen(false)}
-                      className={`block rounded-md px-3 py-2 text-sm ${
-                        isActive(item.href)
-                          ? "bg-sky-50 font-medium text-[#0099DB]"
-                          : "text-gray-700 hover:bg-gray-50"
-                      }`}
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                );
-              }
+      {/* Slide-In / Slide-Out Mobile Drawer */}
+      {mobileMounted && (
+        <div className="fixed inset-0 z-50 lg:hidden">
+          {/* Backdrop */}
+          <div
+            onClick={closeMobileMenu}
+            aria-hidden="true"
+            className={`fixed inset-0 bg-black/40 transition-opacity duration-300 ${
+              mobileVisible ? "opacity-100" : "opacity-0"
+            }`}
+          />
 
-              const isExpanded = openMobileGroup === item.label;
+          {/* Sliding Panel (right -> left on open, left -> right on close) */}
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile Navigation"
+            className={`fixed inset-0 overflow-y-auto bg-white transition-transform duration-300 ease-out will-change-transform ${
+              mobileVisible ? "translate-x-0" : "translate-x-full"
+            }`}
+          >
+            {/* Curved Red Close Badge at Top-Right */}
+            <button
+              type="button"
+              onClick={closeMobileMenu}
+              aria-label="Close Menu"
+              className="fixed right-0 top-0 z-50 flex h-16 w-16 items-start justify-end rounded-bl-full bg-[#FF0000] p-3 text-white shadow-md transition-opacity hover:opacity-90"
+            >
+              <X className="h-6 w-6 stroke-[2.5]" />
+            </button>
 
-              return (
-                <li key={item.label}>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setOpenMobileGroup(isExpanded ? null : item.label)
-                    }
-                    className="flex w-full items-center justify-between rounded-md px-3 py-2 text-left text-sm text-gray-700 hover:bg-gray-50"
+            <div className="px-6 pb-10 pt-5">
+              <Link
+                href="/"
+                onClick={closeMobileMenu}
+                className="inline-block"
+              >
+                <Image
+                  src="/images/mission-smile-logo.png"
+                  alt="Mission Smile"
+                  width={150}
+                  height={58}
+                  className="h-12 w-auto object-contain"
+                />
+              </Link>
+
+              <ul className="mt-8 space-y-4">
+                {NAV_ITEMS.map((item) => {
+                  const active = isActive(item.href);
+
+                  if (!item.children) {
+                    return (
+                      <li key={item.label}>
+                        <Link
+                          href={item.href || "/"}
+                          onClick={closeMobileMenu}
+                          className={`inline-block text-[15px] transition-colors ${
+                            active
+                              ? "font-medium text-[#0099DB]"
+                              : "text-[#222222] hover:text-[#0099DB]"
+                          }`}
+                        >
+                          {item.label}
+                        </Link>
+                      </li>
+                    );
+                  }
+
+                  const isExpanded = openMobileGroup === item.label;
+
+                  return (
+                    <li key={item.label}>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setOpenMobileGroup(isExpanded ? null : item.label)
+                        }
+                        aria-expanded={isExpanded}
+                        className="flex items-center gap-2 text-left text-[15px] text-[#222222] hover:text-[#0099DB]"
+                      >
+                        <span>{item.label}</span>
+                        <DropdownCaret
+                          className={`h-2.5 w-2.5 text-[#333333] transition-transform ${
+                            isExpanded ? "rotate-180" : ""
+                          }`}
+                        />
+                      </button>
+
+                      {isExpanded && (
+                        <ul className="mt-2 space-y-2 border-l border-sky-200 pl-4">
+                          {item.children.map((sub) => (
+                            <li key={sub.href}>
+                              <Link
+                                href={sub.href}
+                                onClick={closeMobileMenu}
+                                className={`block py-1 text-[13px] ${
+                                  pathname === sub.href
+                                    ? "font-medium text-[#0099DB]"
+                                    : "text-gray-600 hover:text-[#0099DB]"
+                                }`}
+                              >
+                                {sub.label}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+
+              <div className="mt-7 flex items-center gap-2.5">
+                {SOCIAL_LINKS.map(({ name, href, bg }) => (
+                  <a
+                    key={name}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={name}
+                    className={`flex h-9 w-9 items-center justify-center rounded-full text-white transition-transform hover:scale-105 ${bg}`}
                   >
-                    <span>{item.label}</span>
-                    <DropdownCaret
-                      className={`h-2.5 w-2.5 transition-transform ${
-                        isExpanded ? "rotate-180" : ""
-                      }`}
-                    />
-                  </button>
-
-                  {isExpanded && (
-                    <ul className="mt-1 space-y-1 pl-6">
-                      {item.children.map((sub) => (
-                        <li key={sub.href}>
-                          <Link
-                            href={sub.href}
-                            onClick={() => setMobileOpen(false)}
-                            className="block rounded-md px-3 py-1.5 text-sm text-gray-600 hover:bg-gray-50 hover:text-[#0099DB]"
-                          >
-                            {sub.label}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
+                    <SocialIcon name={name} />
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
       )}
     </header>
