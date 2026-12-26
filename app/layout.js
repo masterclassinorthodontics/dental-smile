@@ -1,6 +1,7 @@
 import { Poppins } from "next/font/google";
 import "./globals.css";
 import SiteHeader from "@/components/SiteHeader";
+import AppointmentModalTrigger from "@/components/AppointmentModalTrigger";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -19,6 +20,7 @@ export default function RootLayout({ children }) {
     <html lang="en" className={poppins.variable}>
       <body className="font-sans antialiased">
         <SiteHeader />
+        <AppointmentModalTrigger />
         <main>{children}</main>
       </body>
     </html>
