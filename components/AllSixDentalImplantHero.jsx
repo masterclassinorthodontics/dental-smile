@@ -18,7 +18,7 @@ const DEFAULT_HERO = {
   description:
     "At Mission Smile Dental Centre, Kolkata, we offer advanced All-on-6 dental implant treatment—a reliable and long-term solution for patients with multiple missing or failing teeth. This technique restores a full arch of fixed teeth using six strategically placed dental implants, providing excellent stability, function, and aesthetics.",
   bgImage:
-    "https://www.missionsmile.net/wp-content/uploads/2026/08/top-invisible-dental-braces-kolkata.webp",
+    "https://www.missionsmile.net/wp-content/uploads/2026/01/all-on-6-dental-implants-in-kolkata.jpg",
   bgAlt: "Patient holding dental aligner model smiling with braces",
   scrollTargetId: "book-appointment",
 };

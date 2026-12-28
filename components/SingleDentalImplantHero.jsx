@@ -18,7 +18,7 @@ const DEFAULT_HERO = {
   description:
     "At Mission Smile Dental Centre, Kolkata, we offer advanced single dental implant treatment to replace a missing tooth with a solution that looks natural and functions comfortably. Dental implants are the most reliable and long-lasting option for single tooth replacement.",
   bgImage:
-    "https://www.missionsmile.net/wp-content/uploads/2026/08/top-invisible-dental-braces-kolkata.webp",
+    "https://www.missionsmile.net/wp-content/uploads/2025/12/Single-Dental-Implant-in-Kolkata.jpg",
   bgAlt: "Patient holding dental aligner model smiling with braces",
   scrollTargetId: "book-appointment",
 };

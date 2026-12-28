@@ -53,6 +53,7 @@ const NAV_ITEMS = [
       { label: "Teeth Stain Removal Treatment", href: "/teeth-stain-removal-treatment-in-kolkata" },
       { label: "Toothache Treatment", href: "/toothache-treatment-in-kolkata" },
       { label: "Cavity & Tooth Decay Treatment", href: "/cavity-and-tooth-decay-treatment-in-kolkata" },
+      { label: "Chipped Tooth", href: "chipped-tooth-treatment-in-kolkata"},
       { label: "Onlay / Inlay Restoration", href: "/dental-inlays-and-onlays-in-kolkata" },
       { label: "Metal Free Crown", href: "/metal-free-dental-crowns-in-kolkata" },
       { label: "N2o Conscious Sedation (In-House)", href: "/nitrous-oxide-sedation-dentistry-in-kolkata" },

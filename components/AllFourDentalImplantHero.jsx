@@ -18,7 +18,7 @@ const DEFAULT_HERO = {
   description:
     "At Mission Smile Dental Centre, Kolkata, we offer advanced All-on-4 implant treatment—a proven solution for patients with complete or near-complete tooth loss who want fixed, natural-looking teeth without removable dentures.",
   bgImage:
-    "https://www.missionsmile.net/wp-content/uploads/2026/08/top-invisible-dental-braces-kolkata.webp",
+    "https://www.missionsmile.net/wp-content/uploads/2026/01/4-dental-implants-in-kolkata.jpg",
   bgAlt: "Patient holding dental aligner model smiling with braces",
   scrollTargetId: "book-appointment",
 };

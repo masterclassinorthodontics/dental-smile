@@ -18,7 +18,7 @@ const DEFAULT_HERO = {
   description:
     "Restore your smile with expert dental implants at Mission Smile Dental Clinic in Kolkata. Experience personalized care, cutting-edge technology, and lasting results. Trust us to bring back your confidence with a flawless, natural-looking smile that feels perfect!",
   bgImage:
-    "https://www.missionsmile.net/wp-content/uploads/2026/08/top-invisible-dental-braces-kolkata.webp",
+    "https://www.missionsmile.net/wp-content/uploads/2026/12/best-implantologist-in-kolkata.webp",
   bgAlt: "Patient holding dental aligner model smiling with braces",
   scrollTargetId: "book-appointment",
 };
