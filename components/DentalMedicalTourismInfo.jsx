@@ -74,7 +74,7 @@ export default function DentalTourismInfoSection({
     <section className="w-full bg-white py-12 sm:py-16">
       <div className="px-6 sm:px-4">
         {/* Centered Main Heading */}
-        <h2 className="max-w-5xl text-center text-2xl font-bold leading-snug text-[#1d2d5c] sm:text-3xl lg:text-[32px]">
+        <h2 className="text-center text-2xl font-bold leading-snug text-[#1d2d5c] sm:text-3xl lg:text-[32px]">
           {data.heading}
         </h2>
 
