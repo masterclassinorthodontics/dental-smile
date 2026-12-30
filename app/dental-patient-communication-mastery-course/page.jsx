@@ -1,3 +1,4 @@
+import FacultyBioDetailedSection from "@/components/FacultyBioDetailedSection";
 import Footer from "@/components/Footer";
 import PaediatricDentistryInfoSection from "@/components/PaediatricDentistryInfoSection";
 import PatientCommunicationHeroSection from "@/components/PatientCommunicationHero";
@@ -10,6 +11,7 @@ export default function PatientCommunicationPage(){
             <PatientCommunicationHeroSection />
             <PatientCommunicationInfoSection />
             <ReachOutSection />
+            <FacultyBioDetailedSection />
             <Footer />
         </main>
     )

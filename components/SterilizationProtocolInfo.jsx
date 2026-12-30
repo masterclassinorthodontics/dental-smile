@@ -117,13 +117,13 @@ export default function SterilizationProtocolSection({
 
   return (
     <section className="w-full bg-white pt-14 pb-16 sm:pt-16 sm:pb-24">
-      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-10">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
         {/* Top Centered Heading & Intro */}
-        <div className="mx-auto max-w-3xl text-center">
+        <div className="mx-auto max-w-7xl text-center">
           <h2 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-[34px]">
             {data.heading}
           </h2>
-          <p className="mt-2.5 text-xs leading-relaxed text-gray-600 sm:text-[14px]">
+          <p className="mt-2.5 text-left text-xs leading-relaxed text-gray-600 sm:text-[14px]">
             {data.intro}
           </p>
         </div>
@@ -204,22 +204,21 @@ export default function SterilizationProtocolSection({
               <p className="mt-1.5 text-xs leading-relaxed text-gray-600 sm:text-[13px]">
                 {step.description}
               </p>
-
-              <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-3 sm:items-center">
-                {step.images.map((img, idx) => (
-                  <div
-                    key={`${step.number}-${idx}`}
-                    className="flex h-44 w-full items-center justify-center overflow-hidden bg-white sm:h-48"
-                  >
-                    <img
-                      src={img.src}
-                      alt={img.alt}
-                      loading="lazy"
-                      className="max-h-full max-w-full object-contain"
-                    />
-                  </div>
-                ))}
-              </div>
+              <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:items-end sm:gap-3">
+              {step.images.map((img, idx) => (
+                <div
+                  key={`${step.number}-${idx}`}
+                  className="w-full overflow-hidden rounded-sm bg-white sm:w-auto sm:shrink-0"
+                >
+                  <img
+                    src={img.src}
+                    alt={img.alt}
+                    loading="lazy"
+                    className="block h-auto w-full object-contain sm:h-[100%] sm:w-auto sm:max-w-[100%]"
+                  />
+                </div>
+              ))}
+            </div>
             </article>
           ))}
         </div>

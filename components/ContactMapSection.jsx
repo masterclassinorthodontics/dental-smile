@@ -10,8 +10,8 @@ export default function ContactMapSection({
   mapTitle = "Mission Smile Invisalign Orthodontic Dental Clinic Location Map",
 }) {
   return (
-    <section className="w-full bg-white py-12 sm:py-6 px-4 sm:px-6 lg:px-10">
-      <div className="max-w-5xl mx-auto">
+    <section className="w-full py-12 sm:py-6 px-4 sm:px-6 lg:px-10">
+      <div className="max-w-7xl mx-auto">
         {/* Heading & Intro */}
         <div className="text-center max-w-4xl mx-auto">
           <h2 className="text-2xl sm:text-3xl lg:text-[24px] font-semibold text-[#1F205E] tracking-tight">

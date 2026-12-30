@@ -63,7 +63,7 @@ const YOUTUBE_VIDEOS = [
 export default function YouTubeVideosSection({ videos = YOUTUBE_VIDEOS }) {
   return (
     <section className="w-full bg-white py-14 sm:py-20">
-      <div className="mx-auto max-w-7xl px-6 sm:px-30">
+      <div className="mx-auto max-w-6xl px-6 sm:px-10">
         <div className="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
           {videos.map((video) => {
             const watchUrl = `https://www.youtube.com/watch?v=${video.videoId}`;

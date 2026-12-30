@@ -1,4 +1,5 @@
 import React from "react";
+import { Star } from "lucide-react";
 
 const DEFAULT_DETAILS = {
   heading:
@@ -165,12 +166,11 @@ function PillarItem({ pillar }) {
       <ul className="space-y-1.5 pl-0.5">
         {pillar.bullets.map((bullet) => (
           <li key={bullet} className="flex items-start gap-2">
-            <span
-              aria-hidden="true"
-              className="mt-0.5 text-xs leading-none text-gray-900"
-            >
-              ★
-            </span>
+            <Star
+            aria-hidden="true"
+            className="mt-0.5 h-3.5 w-4 shrink-0 fill-[#1F205E] text-[#1F205E]"
+          />
+
             <span>{bullet}</span>
           </li>
         ))}
@@ -217,12 +217,11 @@ export default function InvisibleBracesDetailsSection({
             <ul className="mt-3 space-y-1.5 text-[13.5px] text-gray-800">
               {data.whyChoose.bullets.map((bullet) => (
                 <li key={bullet} className="flex items-start gap-2">
-                  <span
+                  <Star
                     aria-hidden="true"
-                    className="mt-0.5 text-xs leading-none text-gray-900"
-                  >
-                    ★
-                  </span>
+                    className="mt-0.5 h-3.5 w-4 shrink-0 fill-[#1F205E] text-[#1F205E]"
+                  />
+
                   <span>{bullet}</span>
                 </li>
               ))}

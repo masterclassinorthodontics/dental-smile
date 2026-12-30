@@ -159,15 +159,15 @@ export default function AppointmentModalTrigger() {
   return (
     <>
       {/* Fixed Vertical Button on Right Edge */}
-      <button
+        <button
         type="button"
         onClick={openModal}
         aria-haspopup="dialog"
         aria-expanded={isOpen}
-        className="fixed right-0 top-1/2 z-40 -translate-y-1/2 rounded-l-md bg-[#29ABE2] px-2.5 py-5 text-[12px] font-semibold tracking-wider text-white shadow-lg transition-colors hover:bg-black [writing-mode:vertical-rl] rotate-180"
-      >
+        className="fixed right-0 top-1/2 z-40 -translate-y-1/2 rounded-r-md bg-[#2196F3] px-3.5 py-3 text-[12px] font-semibold tracking-wider text-white shadow-lg transition-colors duration-600 ease-out hover:bg-black [writing-mode:vertical-rl] rotate-180"
+        >
         BOOK AN APPOINTMENT
-      </button>
+        </button>
 
       {/* Overlay + Slide-From-Top Modal */}
       {isOpen && (

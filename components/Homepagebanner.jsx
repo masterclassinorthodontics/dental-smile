@@ -13,7 +13,7 @@ import "swiper/css/pagination";
 const SLIDES = [
   {
     id: 1,
-    image: "/images/banner-1.jpg",
+    image: "https://www.missionsmile.net/wp-content/uploads/2026/07/dental-clinic-kolkata.webp",
     title:
       "Mission Smile: Advanced Dental Clinic In Kolkata For Complete Oral Care",
     description:
@@ -24,7 +24,7 @@ const SLIDES = [
   },
   {
     id: 2,
-    image: "/images/banner-2.jpg",
+    image: "https://www.missionsmile.net/wp-content/uploads/2026/07/best-dental-clinic-in-kolkata.webp",
     title: "Schedule An Appointment With Our Dental Specialists",
     description:
       "Experience world-class dentistry for a perfect smile with our skilled specialists. Book your appointment today!",
@@ -34,7 +34,7 @@ const SLIDES = [
   },
   {
     id: 3,
-    image: "/images/banner-3.jpg",
+    image: "https://www.missionsmile.net/wp-content/uploads/2026/07/top-dental-clinic-in-kolkata.webp",
     title: "Family-friendly Dental Care At Mission Smile Clinic",
     description:
       "Trust your family's dental health to us. We offer a warm and friendly environment, ensuring everyone receives top-notch care.",
@@ -96,14 +96,16 @@ export default function HomeBanner() {
                     {slide.isExternal ? (
                       <a
                         href={slide.ctaHref}
-                        className="inline-block bg-[#29ABE2] px-8 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#000]"
+                        className="inline-block bg-[#29ABE2] px-8 py-3 text-sm font-semibold text-white transition-colors
+                        duration-800 ease-out hover:bg-[#000]"
                       >
                         {slide.ctaLabel}
                       </a>
                     ) : (
                       <Link
                         href={slide.ctaHref}
-                        className="inline-block bg-[#29ABE2] px-8 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#000]"
+                        className="inline-block bg-[#29ABE2] px-8 py-3 text-sm font-semibold text-white transition-colors
+                        duration-800 ease-out hover:bg-[#000]"
                       >
                         {slide.ctaLabel}
                       </Link>

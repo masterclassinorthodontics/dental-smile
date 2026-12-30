@@ -18,63 +18,103 @@ const CERTIFICATES = [
   {
     id: 1,
     title: "AIIMS New Delhi Orthodontics Certificate",
-    image: "/images/certificates/aiims-orthodontics.jpg",
+    image: "https://www.missionsmile.net/wp-content/uploads/2025/09/Certificate19.webp",
   },
   {
     id: 2,
     title: "National Board of Examinations Diplomate",
-    image: "/images/certificates/nbe-diplomate.jpg",
+    image: "https://www.missionsmile.net/wp-content/uploads/2025/09/Certificate15.webp",
   },
   {
     id: 3,
     title: "Invisalign Platinum Provider 2022",
-    image: "/images/certificates/invisalign-2022.jpg",
+    image: "https://www.missionsmile.net/wp-content/uploads/2025/12/WhatsApp-Image-2025-12-23-at-6.35.34-PM.jpeg",
   },
   {
     id: 4,
     title: "Invisalign Platinum Provider 2023",
-    image: "/images/certificates/invisalign-2023.jpg",
+    image: "https://www.missionsmile.net/wp-content/uploads/2025/12/WhatsApp-Image-2025-12-23-at-3.37.14-PM.jpeg",
   },
   {
     id: 5,
     title: "Invisalign Platinum Provider 2024",
-    image: "/images/certificates/invisalign-2024.jpg",
+    image: "https://www.missionsmile.net/wp-content/uploads/2025/12/WhatsApp-Image-2025-12-23-at-6.35.33-PM.jpeg",
   },
   {
     id: 6,
     title: "World Federation of Orthodontists Fellow",
-    image: "/images/certificates/wfo-fellow.jpg",
+    image: "https://www.missionsmile.net/wp-content/uploads/2025/12/WFO-Certificate_page-0001.jpg",
   },
   {
     id: 7,
     title: "American Association of Orthodontists International Member",
-    image: "/images/certificates/aao-member.jpg",
+    image: "https://www.missionsmile.net/wp-content/uploads/2025/12/AAO-CERTIFICATE_page-0001.jpg",
   },
   {
     id: 8,
     title: "World Federation of Orthodontists Presentation Certificate",
-    image: "/images/certificates/wfo-congress.jpg",
+    image: "https://www.missionsmile.net/wp-content/uploads/2025/12/WFO-Rio-Topic-certificate_page-0001-1.jpg",
   },
   {
     id: 9,
     title: "Indian Orthodontic Society Plaque",
-    image: "/images/certificates/ios-plaque.jpg",
+    image: "https://www.missionsmile.net/wp-content/uploads/2025/12/54th-ioc.jpeg",
   },
   {
     id: 10,
     title: "54th Indian Orthodontic Conference Speaker",
-    image: "/images/certificates/ios-speaker.jpg",
+    image: "https://www.missionsmile.net/wp-content/uploads/2025/12/54th-IOC-Certificate-Guest-speaker.jpeg",
   },
   {
     id: 11,
     title: "Ortho Bytes Certificate of Merit",
-    image: "/images/certificates/ortho-bytes-merit.jpg",
+    image: "https://www.missionsmile.net/wp-content/uploads/2025/12/Sir-Dr-Angshuman-Bhattacharya_page-0001-1.jpg",
   },
   {
     id: 12,
     title: "55th Indian Orthodontic Conference Appreciation",
-    image: "/images/certificates/ioc-appreciation.jpg",
+    image: "https://www.missionsmile.net/wp-content/uploads/2025/12/Certificate-of-Appreciation-for-Chairpersons_page-0001.jpg",
   },
+  {
+    id: 13,
+    title: "College of Dental Surgery Manipal",
+    image: "https://www.missionsmile.net/wp-content/uploads/2025/09/Certificate31.webp",
+  },
+  {
+    id: 14,
+    title: "Gitam Dental COllege Orthodontics Symposium",
+    image: "https://www.missionsmile.net/wp-content/uploads/2025/12/WhatsApp-Image-2025-12-23-at-3.37.14-PM-1.jpeg",
+  },
+  {
+    id: 15,
+    title: "58th Indian Orthodontic Conference",
+    image: "https://www.missionsmile.net/wp-content/uploads/2025/12/58th-IOC-certificate.jpeg",
+  },
+  {
+    id: 16,
+    title: "Indian Orthodontic Society 2024",
+    image: "https://www.missionsmile.net/wp-content/uploads/2025/12/IOS-Aligner-masterclass-.jpeg",
+  },
+  {
+    id: 17,
+    title: "Shape memory Aligners Biomechanics",
+    image: "https://www.missionsmile.net/wp-content/uploads/2025/12/AIIMS-Certificate_page-0001.jpg",
+  },
+  {
+    id: 18,
+    title: "Indian Dental Association 2017",
+    image: "https://www.missionsmile.net/wp-content/uploads/2025/09/Certificate6.webp",
+  },
+  {
+    id: 19,
+    title: "100 Years of Dental Education",
+    image: 'https://www.missionsmile.net/wp-content/uploads/2025/12/WhatsApp-Image-2025-12-23-at-3.50.33-PM.jpeg'
+  },
+  {
+    id: 20,
+    title: "Teerthanker Mahaveer University",
+    image: "https://www.missionsmile.net/wp-content/uploads/2025/12/PDF1-Certificate-Speaker-Dental-IIC-dr.angshuman_page-0001.jpg",
+  }
 ];
 
 export default function CertificatesGallerySection({
@@ -230,13 +270,13 @@ export default function CertificatesGallerySection({
               key={cert.id}
               type="button"
               onClick={() => openLightbox(index)}
-              className="group relative aspect-[4/3] w-full overflow-hidden rounded-[8px] border border-[#E6EAF0] bg-[#F8FAFC] p-2 shadow-[0_6px_18px_rgba(15,23,42,0.08)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0BA6DB] hover:shadow-[0_12px_24px_rgba(11,166,219,0.16)] focus:outline-none focus:ring-2 focus:ring-[#0BA6DB] cursor-pointer"
+              className="group relative aspect-[3/3] w-full overflow-hidden rounded-[8px] border border-[#E6EAF0] bg-[#F8FAFC] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0BA6DB] hover:shadow-[0_12px_24px_rgba(11,166,219,0.16)] focus:outline-none focus:ring-2 focus:ring-[#0BA6DB] cursor-pointer"
             >
               <img
                 src={cert.image}
                 alt={cert.title}
                 loading="lazy"
-                className="h-full w-full rounded-[4px] object-contain bg-white transition-transform duration-300 group-hover:scale-[1.03]"
+                className="h-full w-full rounded-[4px] object-cover bg-white transition-transform duration-300 group-hover:scale-[1.03]"
               />
             </button>
           ))}

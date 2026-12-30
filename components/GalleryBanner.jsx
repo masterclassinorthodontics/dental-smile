@@ -1,26 +1,26 @@
-'use client';
+"use client";
 
 import Link from "next/link";
 
 export default function GalleryHeroBanner({
   title = "Gallery",
   bgImage = "https://www.missionsmile.net/wp-content/uploads/2025/09/our_mission_banner_img.webp",
-  bgAlt = "Dr. Angshuman Bhattacharya receiving Invisalign certificate",
+  bgAlt = "Our Team banner",
 }) {
   return (
-    <section className="relative w-full bg-white">
-      {/* Full-width image wrapper with natural height (no crop, no blur, no side gaps) */}
-      <div className="relative w-full">
+    <section className="relative w-full bg-white pb-10 sm:pb-12">
+      {/* Height lives on this wrapper so bottom-0 always matches the image edge */}
+      <div className="relative h-[300px] w-full sm:h-[300px] md:h-auto">
         <img
           src={bgImage}
           alt={bgAlt}
-          className="block h-auto w-full"
+          className="block h-full w-full object-cover object-center md:h-auto"
         />
 
-        {/* Bottom Gradient Breadcrumb Bar */}
-        <div className="absolute inset-x-0 -bottom-5 z-20 px-4 sm:px-6 lg:px-10">
-          <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 rounded-[8px] bg-[linear-gradient(90deg,#0FC0D8_0%,#0BA6DB_100%)] px-4 py-3 text-white shadow-sm sm:px-6 sm:py-5">
-            <h1 className="text-sm font-medium tracking-wide sm:text-base">
+        {/* 50% inside / 50% outside bottom edge across all viewports */}
+        <div className="absolute inset-x-0 bottom-0 z-20 translate-y-1/2 px-6 sm:px-10">
+          <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 rounded-[8px] bg-[linear-gradient(#0ba0dc_10%,#12dbd4_150%)] px-4 py-3 text-white shadow-sm sm:px-8 sm:py-[32px]">
+            <h1 className="text-sm font-bold tracking-wide sm:text-xl">
               {title}
             </h1>
 
@@ -30,7 +30,7 @@ export default function GalleryHeroBanner({
             >
               <Link
                 href="/"
-                className="underline-offset-2 transition-opacity hover:opacity-85 hover:underline"
+                className="transition-opacity hover:opacity-85 hover:underline underline-offset-2"
               >
                 Home
               </Link>

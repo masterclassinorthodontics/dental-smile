@@ -187,7 +187,7 @@ export default function DoctorMediaGallery({
 
   return (
     <section className="w-full bg-white py-12 sm:py-16 px-4 sm:px-6 lg:px-10">
-      <div className="max-w-5xl mx-auto">
+      <div className="max-w-6xl mx-auto">
         {/* 4-Column Auto-Wrapping Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {certificates.map((cert, index) => (
@@ -195,13 +195,13 @@ export default function DoctorMediaGallery({
               key={cert.id}
               type="button"
               onClick={() => openLightbox(index)}
-              className="group relative aspect-[4/3] w-full overflow-hidden rounded-[8px] border border-[#E6EAF0] bg-[#F8FAFC] p-2 shadow-[0_6px_18px_rgba(15,23,42,0.08)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0BA6DB] hover:shadow-[0_12px_24px_rgba(11,166,219,0.16)] focus:outline-none focus:ring-2 focus:ring-[#0BA6DB] cursor-pointer"
+              className="group relative aspect-[5/4] w-full overflow-hidden rounded-[8px] border border-[#333333] bg-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-[#0BA6DB] cursor-pointer"
             >
               <img
                 src={cert.image}
                 alt={cert.title}
                 loading="lazy"
-                className="h-full w-full rounded-[4px] object-contain bg-white transition-transform duration-300 group-hover:scale-[1.03]"
+                className="h-full w-full rounded-[4px] object-cover object-[center_40%] bg-white transition-transform duration-300"
               />
             </button>
           ))}
