@@ -119,7 +119,7 @@ export default function DentalMedicalTourismHeroSection({ data = DEFAULT_HERO })
   }
 
   return (
-    <section className="relative flex min-h-[520px] w-full items-center overflow-hidden bg-[#4f5d88] text-white lg:min-h-[600px]">
+    <section className="relative flex min-h-[90vh] w-full items-start overflow-hidden bg-[#4f5d88] text-white lg:min-h-[70vh]">
       {/* Background Image */}
       <img
         src={data.bgImage}
@@ -134,7 +134,7 @@ export default function DentalMedicalTourismHeroSection({ data = DEFAULT_HERO })
       />
 
       {/* Content Grid */}
-      <div className="relative z-10 mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-10 px-6 py-16 sm:px-10 lg:grid-cols-12 lg:gap-8">
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-start gap-10 px-6 py-16 sm:px-10 lg:grid-cols-12 lg:gap-8">
         {/* Left: Copy */}
         <div className="space-y-4 lg:col-span-7">
           <p className="text-xs font-light tracking-wide text-white/90 sm:text-sm">

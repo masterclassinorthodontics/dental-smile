@@ -56,7 +56,7 @@ export default function RootCanalInfoSection({
 }) {
   return (
     <section className="w-full bg-white py-12 sm:py-16">
-      <div className="mx-auto max-w-6xl px-6 sm:px-10">
+      <div className="mx-auto max-w-7xl px-6 sm:px-10">
         {/* Centered Main Heading */}
         <h2 className="mx-auto max-w-3xl text-center text-2xl font-bold leading-snug text-[#1d2d5c] sm:text-3xl lg:text-[32px]">
           {data.heading}
@@ -101,7 +101,7 @@ export default function RootCanalInfoSection({
                       {section.bulletType === "check" && (
                         <span
                           aria-hidden="true"
-                          className="mt-0.5 text-xs leading-none"
+                          className="mt-0.5 text-lg leading-none"
                         >
                           ✅
                         </span>

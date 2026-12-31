@@ -117,7 +117,7 @@ export default function SterilizationProtocolSection({
 
   return (
     <section className="w-full bg-white pt-14 pb-16 sm:pt-16 sm:pb-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-0">
         {/* Top Centered Heading & Intro */}
         <div className="mx-auto max-w-7xl text-center">
           <h2 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-[34px]">

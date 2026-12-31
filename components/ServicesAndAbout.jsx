@@ -7,37 +7,37 @@ const SERVICES = [
   {
     id: 1,
     title: "Invisible Braces",
-    icon: "/images/service-invisible-braces.png",
+    icon: "https://www.missionsmile.net/wp-content/uploads/2026/07/best-dental-clinics-kolkata.png",
     href: "/orthodontics/invisible-braces",
   },
   {
     id: 2,
     title: "Orthodontic Treatment",
-    icon: "/images/service-orthodontic.png",
+    icon: "https://www.missionsmile.net/wp-content/uploads/2026/07/dental-clinics-kolkata.png",
     href: "/orthodontics",
   },
   {
     id: 3,
     title: "Clear Aligner & Invisalign",
-    icon: "/images/service-clear-aligner.png",
+    icon: "https://www.missionsmile.net/wp-content/uploads/2026/07/dental-clinic-at-kolkata.png",
     href: "/orthodontics/invisalign",
   },
   {
     id: 4,
     title: "Dental Implants & Gum Surgery",
-    icon: "/images/service-implants.png",
+    icon: "https://www.missionsmile.net/wp-content/uploads/2026/07/kolkata-dental-clinic.png",
     href: "/implants",
   },
   {
     id: 5,
     title: "Child & Senior Adult Dental Care",
-    icon: "/images/service-child-senior.png",
+    icon: "https://www.missionsmile.net/wp-content/uploads/2026/07/kolkata-best-dental-clinic.png",
     href: "/services/child-senior-care",
   },
   {
     id: 6,
     title: "Root Canal Treatment & Dental Crowns",
-    icon: "/images/service-root-canal.png",
+    icon: "https://www.missionsmile.net/wp-content/uploads/2026/07/dental-x-ray-clinic-in-kolkata.png",
     href: "/services/root-canal",
   },
 ];
@@ -47,7 +47,7 @@ export default function ServicesAndAbout() {
     <section className="w-full bg-white">
       {/* 6-Column Services Strip */}
       <div className="w-full border-b border-gray-200 bg-[#f5f5f5]">
-        <div className="mx-auto grid w-full max-w-[1440px] grid-cols-2 divide-x divide-y divide-gray-200 sm:grid-cols-3 lg:grid-cols-6 lg:divide-y-0">
+        <div className="mx-auto grid w-full grid-cols-3 divide-x divide-y divide-gray-200 sm:grid-cols-3 lg:grid-cols-6 lg:divide-y-0">
           {SERVICES.map((service) => (
             <Link
               key={service.id}
@@ -57,9 +57,9 @@ export default function ServicesAndAbout() {
               <img
                 src={service.icon}
                 alt={service.title}
-                className="mb-3 h-12 w-12 object-contain transition-transform duration-200 group-hover:scale-105"
+                className="mb-3 h-16 w-16 object-contain transition-transform duration-200 group-hover:scale-105"
               />
-              <span className="text-[14px] font-normal leading-snug text-gray-900">
+              <span className="text-[18px] font-normal leading-snug text-gray-900">
                 {service.title}
               </span>
             </Link>

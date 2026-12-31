@@ -19,8 +19,8 @@ export default function ContactHeroBanner({
 
         {/* 50% inside / 50% outside bottom edge across all viewports */}
         <div className="absolute inset-x-0 bottom-0 z-20 translate-y-1/2 px-6 sm:px-10">
-          <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 rounded-[8px] bg-[linear-gradient(#7ad4f8_10%,#12dbd4_150%)] px-4 py-3 text-white shadow-sm sm:px-6 sm:py-[22px]">
-            <h1 className="text-sm font-medium tracking-wide sm:text-base">
+          <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 rounded-[8px] bg-[linear-gradient(#0ba0dc_10%,#12dbd4_150%)] px-4 py-3 text-white shadow-sm sm:px-8 sm:py-[32px]">
+            <h1 className="text-sm font-bold tracking-wide sm:text-xl">
               {title}
             </h1>
 

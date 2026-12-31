@@ -20,7 +20,7 @@ const DEFAULT_HERO = {
   bgImage:
     "https://www.missionsmile.net/wp-content/uploads/2026/01/dental-crowns-in-kolkata.jpg",
   bgAlt: "Patient holding dental aligner model smiling with braces",
-  scrollTargetId: "book-appointment",
+  scrollTargetId: "book-appointment", 
 };
 
 export default function MetalFreeDentalHeroSection({ data = DEFAULT_HERO }) {
@@ -119,7 +119,7 @@ export default function MetalFreeDentalHeroSection({ data = DEFAULT_HERO }) {
   }
 
   return (
-    <section className="relative flex min-h-[520px] w-full items-center overflow-hidden bg-[#4f5d88] text-white lg:min-h-[600px]">
+    <section className="relative flex min-h-[70vh] w-full items-start overflow-hidden bg-[#4f5d88] text-white lg:min-h-[80vh]">
       {/* Background Image */}
       <img
         src={data.bgImage}
@@ -134,18 +134,18 @@ export default function MetalFreeDentalHeroSection({ data = DEFAULT_HERO }) {
       />
 
       {/* Content Grid */}
-      <div className="relative z-10 mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-10 px-6 py-16 sm:px-10 lg:grid-cols-12 lg:gap-8">
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 px-6 py-16 sm:px-6 lg:grid-cols-12 lg:gap-2">
         {/* Left: Copy */}
         <div className="space-y-4 lg:col-span-7">
           <p className="text-xs font-light tracking-wide text-white/90 sm:text-sm">
             {data.eyebrow}
           </p>
 
-          <h1 className="max-w-xl text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl lg:text-[42px]">
+          <h1 className="max-w-xl text-3xl font-bold leading-tight tracking-tight text-white sm:text-3xl lg:text-[42px]">
             {data.heading}
           </h1>
 
-          <div className="h-[1.5px] w-16 bg-white/80" />
+          <div className="h-[3.5px] w-72 bg-white/80" />
 
           <p className="max-w-xl text-sm leading-relaxed text-white/90 sm:text-[15px]">
             {data.description}
@@ -153,8 +153,13 @@ export default function MetalFreeDentalHeroSection({ data = DEFAULT_HERO }) {
         </div>
 
         {/* Right: Appointment Card */}
-        <div className="w-full max-w-[360px] justify-self-center lg:col-span-5 lg:justify-self-end">
-          <div className="overflow-hidden rounded-[12px] border border-[#E5E5E5] bg-[#3d4d7a]/65 shadow-2xl backdrop-blur-[2px]">
+        <div className="w-full max-w-[420px] justify-self-center lg:col-span-5 lg:justify-self-end">
+          <div className="overflow-hidden rounded-[12px] border-[2px] border-[#E5E5E5] bg-[#3d4d7a]/65 shadow-2xl backdrop-blur-[2px]">
+            <div className="bg-[#e6e6e6] px-0 py-[13px] text-center">
+              <h2 className="text-xs font-bold uppercase text-[#650D0D] sm:text-[22px]">
+                BOOK AN APPOINTMENT
+              </h2>
+            </div>
 
             <form
               onSubmit={handleSubmit}

@@ -80,7 +80,7 @@ export default function ImplantologyCourseHeroSection({
 
   return (
     <section
-      className="relative w-full min-h-[540px] lg:min-h-[600px] flex items-center overflow-hidden bg-cover bg-center"
+      className="relative w-full min-h-[80vh] lg:min-h-[80vh] flex items-start overflow-hidden bg-cover bg-center"
       style={{
         backgroundImage: `url(${data.backgroundImage})`,
       }}
@@ -92,8 +92,8 @@ export default function ImplantologyCourseHeroSection({
       />
 
       {/* Main Content Container */}
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-6 py-16 sm:px-10 lg:py-20">
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-6 py-16 sm:px-10 lg:py-20">
+        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
           {/* Left Side: Text Content */}
           <div className="lg:col-span-7 text-left text-white">
             <p className="text-sm font-medium tracking-wide text-white/95 sm:text-base">
@@ -114,7 +114,7 @@ export default function ImplantologyCourseHeroSection({
 
           {/* Right Side: Translucent Enroll Now Form Card */}
           <div className="lg:col-span-5 flex justify-center lg:justify-end">
-            <div className="w-full max-w-[380px] overflow-hidden rounded-xl border border-white/70 bg-black/25 shadow-xl backdrop-blur-[3px]">
+            <div className="w-full max-w-[380px] overflow-hidden rounded-xl border-[2px] border-[#E5E5E5] bg-black/25 shadow-xl backdrop-blur-[3px]">
               {/* Light Gray Header Bar */}
               <div className="bg-[#e5e5e5] py-3.5 text-center">
                 <h2 className="text-base font-bold tracking-wider text-[#6e1518] sm:text-lg">

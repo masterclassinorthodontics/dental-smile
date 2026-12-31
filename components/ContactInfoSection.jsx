@@ -73,7 +73,7 @@ export default function ContactInfoSection({
       id="mission-smile-contact"
       className="w-full bg-white py-12 sm:py-16"
     >
-      <div className="mx-auto max-w-7xl px-6 sm:px-10">
+      <div className="mx-auto max-w-6xl px-6 sm:px-0">
         <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Left Card: Brand & Contact Info */}
           <div className="border border-gray-200 bg-white p-6 ![box-shadow:1px_1px_5px_1px_#000] sm:p-8 lg:col-span-6">

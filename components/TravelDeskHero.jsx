@@ -14,9 +14,9 @@ const INITIAL_FORM = {
 
 const DEFAULT_HERO = {
   eyebrow: "Mission Smile Dental Clinic Kolkata",
-  heading: "Dental & Medical Tourism",
+  heading: "International Patient Travel Desk",
   description:
-    "",
+    "At Mission Smile Dental Centre, we understand that traveling abroad for dental treatment requires careful planning and support. Our dedicated International Patient Travel Desk is designed to make your journey to India smooth, safe, and stress-free, so you can focus entirely on your dental care and recovery.",
   bgImage:
     "https://www.missionsmile.net/wp-content/uploads/2026/01/International-Patient-Travel-Desk.jpg",
   bgAlt: "Patient holding dental aligner model smiling with braces",
@@ -119,7 +119,7 @@ export default function TravelDeskHeroSection({ data = DEFAULT_HERO }) {
   }
 
   return (
-    <section className="relative flex min-h-[520px] w-full items-center overflow-hidden bg-[#4f5d88] text-white lg:min-h-[600px]">
+    <section className="relative flex min-h-[90vh] w-full items-start overflow-hidden bg-[#4f5d88] text-white lg:min-h-[70vh]">
       {/* Background Image */}
       <img
         src={data.bgImage}
@@ -134,7 +134,7 @@ export default function TravelDeskHeroSection({ data = DEFAULT_HERO }) {
       />
 
       {/* Content Grid */}
-      <div className="relative z-10 mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-10 px-6 py-16 sm:px-10 lg:grid-cols-12 lg:gap-8">
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-start gap-10 px-6 py-16 sm:px-10 lg:grid-cols-12 lg:gap-8">
         {/* Left: Copy */}
         <div className="space-y-4 lg:col-span-7">
           <p className="text-xs font-light tracking-wide text-white/90 sm:text-sm">
