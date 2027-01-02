@@ -18,7 +18,7 @@ const DEFAULT_HERO = {
   description:
     "At Mission Smile Dental Centre, Kolkata, we offer advanced Smile Designing Treatment to enhance the appearance of your smile while preserving natural harmony with your face. Using a combination of digital technology, aesthetic dentistry, and clinical expertise, we create smiles that look natural, balanced, and confident.",
   bgImage:
-    "https://www.missionsmile.net/wp-content/uploads/2025/10/female-dentist-cute-little-girl-giving-thumbs-up_651396-2220.webp",
+    "https://www.missionsmile.net/wp-content/uploads/2026/01/smile-designing-treatment-kolkata.jpg",
   bgAlt: "Patient holding dental aligner model smiling with braces",
   scrollTargetId: "book-appointment", 
 };
@@ -127,11 +127,19 @@ export default function CosmeticSmileHeroSection({ data = DEFAULT_HERO }) {
         className="absolute inset-0 h-full w-full object-cover object-center"
       />
 
-      {/* Slate-Blue Gradient Overlay */}
+      {/* Background Image */}
+      <img
+        src={data.bgImage}
+        alt={data.bgAlt}
+        className="absolute inset-0 h-full w-full object-cover object-center"
+      />
+
+      {/* Color Overlay */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-[linear-gradient(90deg,rgba(47,62,107,0.82)_0%,rgba(67,82,126,0.52)_52%,rgba(47,62,107,0.78)_100%)]"
+        className="absolute inset-0 bg-[rgb(32,32,95,0.5)]"
       />
+
 
       {/* Content Grid */}
       <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 px-6 py-16 sm:px-6 lg:grid-cols-12 lg:gap-2">

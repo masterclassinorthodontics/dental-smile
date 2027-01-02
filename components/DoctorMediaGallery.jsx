@@ -5,8 +5,11 @@ import {
   ChevronLeft,
   ChevronRight,
   Grid,
+  Grip,
   Maximize2,
   Minimize2,
+  Maximize,
+  Minimize,
   Pause,
   Play,
   X,
@@ -276,9 +279,9 @@ export default function DoctorMediaGallery({
                 }`}
               >
                 {isFullscreen ? (
-                  <Minimize2 className="h-4 w-4 sm:h-5 sm:w-5" />
+                  <Minimize className="h-4 w-4 sm:h-5 sm:w-5" />
                 ) : (
-                  <Maximize2 className="h-4 w-4 sm:h-5 sm:w-5" />
+                  <Maximize className="h-4 w-4 sm:h-5 sm:w-5" />
                 )}
               </button>
 
@@ -293,7 +296,7 @@ export default function DoctorMediaGallery({
                     : "text-white/80 hover:bg-white/10 hover:text-white"
                 }`}
               >
-                <Grid className="h-4 w-4 sm:h-5 sm:w-5" />
+                <Grip className="h-4 w-4 sm:h-5 sm:w-5" />
               </button>
 
               <button

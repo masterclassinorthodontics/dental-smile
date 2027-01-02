@@ -16,7 +16,7 @@ const FEATURED_BLOGS = [
   {
     id: 1,
     slug: "undeniable-benefits-of-a-root-canal-treatment",
-    title: "The Undeniable Benefits of A Root Canal Treatment You Can't Ignore",
+    title: "Dental Inlays and Onlays: What Can You Expect for Precise Tooth Restoration?",
     image:
       "https://www.missionsmile.net/wp-content/uploads/2026/12/root-canal-treatment-in-kolkata-768x500.webp",
   },
@@ -24,7 +24,7 @@ const FEATURED_BLOGS = [
     id: 2,
     slug: "how-to-protect-sensitive-teeth-from-cold-in-winter",
     title:
-      "How to Protect Sensitive Teeth from Cold and Temperature Changes in Winter?",
+      "Faciomaxillary Treatment: How It Helps with Jaw Alignment & TMJ Disorders?",
     image:
       "https://www.missionsmile.net/wp-content/uploads/2026/12/sensitive-teeth-protection-tips-in-winter-768x500.webp",
   },
@@ -32,7 +32,7 @@ const FEATURED_BLOGS = [
     id: 3,
     slug: "clear-aligners-vs-braces-what-to-expect",
     title:
-      "From Tooth Infection to Recovery: Expert Care from the Best Endodontist in Kolkata",
+      "The Undeniable Benefits of A Root Canal Treatment You Can’t Ignore",
     image:
       "https://www.missionsmile.net/wp-content/uploads/2026/12/best-endodontist-in-Kolkata-768x500.jpg",
   },
@@ -45,13 +45,13 @@ export default function DoctorBioAndBlogsSection({
     <section className="w-full bg-white py-14 sm:py-16 px-4 sm:px-6 lg:px-10">
       <div className="max-w-6xl mx-auto">
         {/* Top Portion: Biography */}
-        <div className="max-w-5xl mx-auto text-center">
+        <div className="max-w-6xl mx-auto text-center">
           <h2 className="text-2xl sm:text-3xl lg:text-[26px] leading-snug text-[#1F205E]">
             Professor Dr. Angshuman Bhattacharya – Founder &amp; Director,
             Mission Smile Dental Hospital
           </h2>
 
-          <div className="mt-7 space-y-5 text-[13px] sm:text-[14px] leading-[1.7] text-[#5A606A]">
+          <div className="mt-7 space-y-5 text-[12px] sm:text-[14px] leading-[1.2] text-[#5A606A]">
             <p>
               Professor{" "}
               <strong className="font-semibold text-[#4B525C]">
@@ -251,7 +251,7 @@ export default function DoctorBioAndBlogsSection({
                   />
                 </Link>
 
-                <h3 className="mt-5 text-[15px] sm:text-[16px] font-medium leading-[1.45] text-white">
+                <h3 className="mt-5 text-[18px] sm:text-[16px] font-medium leading-[1.45] text-[#fff]">
                   <Link
                     href={`/blog/${post.slug}`}
                     className="hover:text-sky-200 transition-colors"
@@ -264,7 +264,7 @@ export default function DoctorBioAndBlogsSection({
               <div className="mt-6">
                 <Link
                   href={`/blog/${post.slug}`}
-                  className="inline-flex items-center justify-center rounded-[4px] bg-[#2979FF] hover:bg-[#3B88FF] px-6 py-2.5 text-xs sm:text-[13px] font-normal text-white transition-colors"
+                  className="inline-flex items-center justify-center rounded-[4px] bg-[#2575FC] hover:bg-[#0350D2] duration-800 ease-out px-6 py-2.5 text-xs sm:text-[13px] font-normal text-white transition-colors"
                 >
                   Learn more
                 </Link>

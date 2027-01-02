@@ -103,7 +103,7 @@ export default function KnowYourDoctorSection({
       id={id}
       className="w-full bg-white py-10 sm:py-14 px-2 sm:px-6 lg:px-10"
     >
-      <div className="max-w-8xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+      <div className="max-w-8xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-start">
         {/* Left Column: Image on Top + Form Below (determines scroll height) */}
         <div className="lg:col-span-6 space-y-8">
           <div className="w-full overflow-hidden bg-[#F1F6FA] shadow-sm">
@@ -220,10 +220,10 @@ export default function KnowYourDoctorSection({
             {heading}
           </h2>
 
-          <ul className="space-y-3 text-sm sm:text-[15px] leading-relaxed text-[#222222]">
+          <ul className="space-y-3 text-sm sm:text-[18px] leading-relaxed text-[#222222]">
             {credentials.map((item, idx) => (
               <li key={idx} className="flex items-start gap-2.5">
-                <ChevronRight width={10} height={16} strokeWidth={3.5} className="h-4 w-4 mt-1 shrink-0 text-[#111827]" />
+                <ChevronRight width={10} height={16} strokeWidth={3.5} className="h-4 w-4 mt-1 shrink-0 text-[25px] text-[#1f205e]" />
                 <span>{item}</span>
               </li>
             ))}

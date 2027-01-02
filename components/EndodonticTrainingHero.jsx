@@ -85,10 +85,24 @@ export default function EndodonticTrainingHeroSection({
         backgroundImage: `url(${data.backgroundImage})`,
       }}
     >
-      {/* Navy/Slate Translucent Overlay */}
+      {/* Background Image */}
+      <img
+        src={data.bgImage}
+        alt={data.bgAlt}
+        className="absolute inset-0 h-full w-full object-cover object-center"
+      />
+
+      {/* Background Image */}
+      <img
+        src={data.bgImage}
+        alt={data.bgAlt}
+        className="absolute inset-0 h-full w-full object-cover object-center"
+      />
+
+      {/* Color Overlay */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-[#1d2d5c]/55"
+        className="absolute inset-0 bg-[rgb(32,32,95,0.5)]"
       />
 
       {/* Main Content Container */}

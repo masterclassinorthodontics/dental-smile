@@ -232,7 +232,7 @@ export default function SiteHeader() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={name}
-                  className={`flex h-7 w-7 items-center justify-center rounded-full text-white transition-transform hover:scale-105 ${bg}`}
+                  className={`flex h-7 w-7 items-center justify-center rounded-full text-white transition-transform hover:scale-105 ${bg} duration-200 ease-in-out hover:-translate-y-[-6px] hover:opacity-70`}
                 >
                   <SocialIcon name={name} />
                 </a>

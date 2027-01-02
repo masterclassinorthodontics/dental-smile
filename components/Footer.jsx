@@ -176,7 +176,7 @@ export default function Footer({
                 onChange={handleChange}
                 placeholder="Your Name"
                 required
-                className="w-full rounded-[3px] border border-white/45 bg-transparent px-4 py-3 text-sm text-white placeholder:text-white/60 focus:border-white focus:outline-none"
+                className="w-full rounded-[3px] border-[1px] border-[#708791] bg-transparent px-4 py-3 text-sm text-white placeholder:text-white/60 focus:border-white focus:outline-none"
               />
 
               <input
